@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["FREE", "PREMIUM", "RESELLER", "ADMIN"] },
+        "createdAt": { "type": "number" },
+        "badges": { "type": "array", "items": { "type": "string" } },
+        "ramLimit": { "type": "number" },
+        "cpuLimit": { "type": "number" },
+        "panelsLimit": { "type": "number" },
+        "panelsCreated": { "type": "number" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Panel": {
+      "title": "Panel",
+      "description": "Hosted panel data points",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pteroId": { "type": "number" },
+        "name": { "type": "string" },
+        "domain": { "type": "string" },
+        "ram": { "type": "number" },
+        "cpu": { "type": "number" },
+        "disk": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "pteroId", "name", "ram", "cpu", "disk"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Activity logs for the system",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "action", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Notifications for users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "title", "message"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "User" },
+      "description": "Users"
+    },
+    "/panels/{panelId}": {
+      "schema": { "$ref": "Panel" },
+      "description": "Panels created by users"
+    },
+    "/activity/{activityId}": {
+      "schema": { "$ref": "Activity" },
+      "description": "Activity log"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "Notification" },
+      "description": "User notifications"
+    }
+  }
+}
